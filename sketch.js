@@ -20,6 +20,9 @@ let perfectWindow = 0.05;
 let goodWindow = 0.10;
 let badWindow = 0.15;
 let keysHeld = {};
+let score = 0;
+let combo = 0;
+let maxCombo = 0;
 let songs = [
   {
     name: "Flower Dance",
@@ -180,10 +183,26 @@ function drawGame() {
     line(i * laneWidth, 0, i * laneWidth, height);
   }
 
+  let holdingLongNote = false;
+
+  for (let note of activeNotes) {
+    if (note.isLong && note.holding) {
+      let laneKey = Object.keys(keyToLane).find(k => keyToLane[k] === note.lane);
+      if (keysHeld[laneKey]) {
+        holdingLongNote = true;
+        break;
+      }
+    }
+  }
+
   // --- Draw hit line ---
   rectMode(CORNER);
   noStroke();
-  fill(255, 0, 0);
+  if (holdingLongNote) {
+    fill(255, 105, 180); // pink
+  } else {
+    fill(255, 0, 0); // normal red
+  }
   rect(0, height - 50, width, laneWidth/4);
 
   rectMode(CENTER);
@@ -202,6 +221,7 @@ function drawGame() {
         time: currentTime,
         colour: [255,0,0]
       });
+      combo = 0;
       activeNotes.splice(i,1);
       continue;
     }
@@ -238,6 +258,7 @@ function drawGame() {
       if (note.holding) {
         if (!keysHeld[laneKey] && currentTime < note.endTime) {
           hitLog.push({text:"MISS!", time:currentTime, colour:[255,0,0]});
+          combo = 0;
           activeNotes.splice(i,1);
           continue;
         }
@@ -266,6 +287,21 @@ function drawGame() {
   textAlign(LEFT, TOP);
   textSize(20);
   text(songs[currentSongIndex].name, 10, 10);
+
+  // --- Draw score ---
+  textAlign(CENTER, TOP);
+  textSize(24);
+  fill(255);
+  text("Score: " + score, width/2, 10);
+
+// --- Draw combo ---
+  textSize(20);
+  text("Combo: " + combo, width/2, 40);
+
+  let multiplier = 1 + combo * 0.05;
+
+  textSize(16);
+  text("x" + multiplier.toFixed(2), width/2, 65);
 
   // --- Draw hit log ---
   textAlign(RIGHT, TOP);
@@ -296,6 +332,29 @@ function registerHit(type, colour, currentTime, noteIndex){
   if (note) {
     note.flashColour = colour;
     note.flashStart = currentTime;
+  }
+
+  // --- scoring ---
+  let baseScore = 0;
+
+  if (type === "PERFECT") {
+    baseScore = 300;
+    combo++;
+  }
+  else if (type === "GOOD") {
+    baseScore = 100;
+    combo++;
+  }
+  else if (type === "BAD") {
+    baseScore = 50;
+    combo = 0;
+  }
+
+  let multiplier = 1 + combo * 0.05;
+  score += Math.floor(baseScore * multiplier);
+
+  if (combo > maxCombo) {
+    maxCombo = combo;
   }
 
   hitLog.push({
@@ -377,6 +436,7 @@ function keyPressed() {
   // Pressed a key with no note
   if (!hitSomething) {
     hitLog.push({text:"MISS!", time:currentTime, colour:[255,0,0]});
+    combo = 0;
   }
 }
 
