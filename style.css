@@ -5,3 +5,8 @@ html, body {
 canvas {
   display: block;
 }
+
+@font-face {
+  font-family: "GlitechRegular-0vqPR";
+  src: url("fonts/GlitechRegular-0vqPR.ttf") format("truetype");
+}
