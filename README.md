@@ -1,16 +1,13 @@
 
 <br />
 <div align="center">
-  <a href="https://github.com/github_username/repo_name">
-    <img src="images/logo.png" alt="Logo" width="80" height="80">
-  </a>
 
 <h3 align="center">Waveform wizard</h3>
 
   <p align="center">
     This is a rhythm game I made, its kinda glitchy but my first time and a cool concept imo!!
     <br />
-    <a href="https://github.comjuliettem124/repo_name"><strong>Explore the docs »</strong></a>
+    <a href="https://github.comjuliettem124/Waveform_wizard"><strong>Explore the docs »</strong></a>
     <br />
   </p>
 </div>
@@ -51,7 +48,7 @@ It is a rhythm game, pls choose the second song as it is actually possible to su
 
 <!-- GETTING STARTED -->
 ## Getting Started
-Just open the folder i think?
+Put everything into a folder, open the folder in VS code and run sketch.js
 
 
 
